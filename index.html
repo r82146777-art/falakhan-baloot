@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="فلاخن بلوط — بازی فیزیک پاییزی با دسترسی‌پذیری کامل برای نابینایان، کم‌بینایان، ناشنوایان و کم‌شنوایان" />
+  <meta name="theme-color" content="#1c1410" />
+  <title>فلاخن بلوط</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231C1410'/%3E%3Cellipse cx='16' cy='20' rx='8' ry='9' fill='%23E07A2F'/%3E%3Cpath d='M8 15h16c-1-6-5-8-8-8s-7 2-8 8z' fill='%237D9A62'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#controls">رفتن به کنترل پرتاب</a>
+  <main class="app">
+    <header class="header">
+      <div>
+        <p class="eyebrow">باغ پاییزی</p>
+        <h1>فلاخن بلوط</h1>
+      </div>
+      <p class="score" id="scoreLabel" aria-live="polite">امتیاز ۰</p>
+    </header>
+    <section id="menu" class="panel menu" aria-labelledby="intro-title">
+      <h2 id="intro-title">فندق، سنجاب باغ، برداشت را پس می‌گیرد</h2>
+      <p>راکون‌ها جعبه‌ها را روی هم چیده‌اند. با فلاخن بلوط، شاه‌بلوط، میوه کاج یا گردو سازه‌ها را بریز تا راکون‌ها برگردند خانه. این بازی مستقل است و شخصیت‌های خودش را دارد.</p>
+      <ul class="a11y-list">
+        <li><strong>نابینایان:</strong> اسلایدر، دکمه، توضیح گفتاری و نقشه صوتی</li>
+        <li><strong>کم‌بینایان:</strong> نوشته درشت، کنتراست بالا، الگوی متفاوت مصالح</li>
+        <li><strong>ناشنوایان و کم‌شنوایان:</strong> زیرنویس برای هر صدا + تنظیم بلندی</li>
+      </ul>
+      <div class="row wrap">
+        <button type="button" class="chip" id="menuCaptions" aria-pressed="true">زیرنویس روشن</button>
+        <button type="button" class="chip" id="menuSpeech" aria-pressed="true">خواندن با صدا روشن</button>
+        <button type="button" class="chip" id="menuContrast" aria-pressed="false">کنتراست معمولی</button>
+      </div>
+      <button type="button" class="btn primary big" id="startBtn">شروع بازی</button>
+    </section>
+    <section id="play" class="play hidden" hidden>
+      <div class="levels" id="levelTabs" role="group" aria-label="انتخاب سطح"></div>
+      <section class="stage" aria-label="زمین بازی">
+        <div class="stage-head">
+          <h2 id="levelTitle">سطح ۱</h2>
+          <p id="raccoonCount">راکون ۰ از ۰</p>
+        </div>
+        <p class="layout-text" id="layoutText"></p>
+        <div class="canvas-wrap">
+          <canvas id="game" aria-hidden="true"></canvas>
+          <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="overlayTitle" hidden>
+            <div class="overlay-card">
+              <h3 id="overlayTitle">نتیجه</h3>
+              <p id="overlayBody"></p>
+              <div class="row wrap center">
+                <button type="button" class="btn primary" id="overlayPrimary">ادامه</button>
+                <button type="button" class="btn" id="overlaySecondary">دوباره</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="status" id="statusText" aria-live="polite"></p>
+        <p class="caption" id="captionText" aria-live="assertive" aria-atomic="true">زیرنویس: آماده.</p>
+      </section>
+      <section id="controls" class="panel controls" aria-label="کنترل پرتاب">
+        <label class="field">
+          <span id="angleLabel">زاویه ۳۸ درجه از افق، به سوی راست تصویر</span>
+          <input id="angle" dir="ltr" type="range" min="12" max="78" step="1" value="38" aria-valuetext="۳۸ درجه" />
+        </label>
+        <label class="field">
+          <span id="powerLabel">قدرت ۶۲ درصد</span>
+          <input id="power" dir="ltr" type="range" min="22" max="100" step="1" value="62" aria-valuetext="۶۲ درصد" />
+        </label>
+        <div class="ammo" id="ammoGroup" role="radiogroup" aria-label="انتخاب پرتابه"></div>
+        <p class="hint" id="ammoHint"></p>
+        <button type="button" class="btn primary big" id="launchBtn">پرتاب</button>
+        <div class="grid-actions">
+          <button type="button" class="btn" id="splitBtn" disabled>شکاف میوه کاج</button>
+          <button type="button" class="btn" id="sonarBtn">نقشه صوتی</button>
+          <button type="button" class="btn" id="restartBtn">دوباره</button>
+          <button type="button" class="btn" id="pauseBtn">مکث</button>
+          <button type="button" class="btn" id="muteBtn">صدا</button>
+          <button type="button" class="btn" id="settingsBtn">دسترسی</button>
+          <button type="button" class="btn" id="helpBtn">راهنما</button>
+          <button type="button" class="btn" id="nextBtn">سطح بعد</button>
+        </div>
+        <details class="log">
+          <summary>گزارش رویدادها</summary>
+          <ol id="eventLog"></ol>
+        </details>
+      </section>
+    </section>
+  </main>
+  <div id="dialog" class="dialog hidden" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" hidden>
+    <div class="dialog-card">
+      <h2 id="dialogTitle">تنظیمات</h2>
+      <div id="dialogBody" class="dialog-body"></div>
+      <button type="button" class="btn primary" id="dialogClose">بستن</button>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
